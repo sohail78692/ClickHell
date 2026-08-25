@@ -25,6 +25,7 @@ import {
   Swords,
   Tv,
   History,
+  Grid,
 } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
@@ -86,6 +87,7 @@ export const Navbar: React.FC = () => {
 
   const navLinks = [
     { href: '/play', label: 'Play', icon: Gamepad2 },
+    { href: '/maze', label: 'Maze', icon: Grid },
     { href: '/timeloop', label: 'Time Loop', icon: History },
     { href: '/duel', label: 'Duel', icon: Swords },
     { href: '/arcade', label: 'Arcade', icon: Tv },

@@ -16,6 +16,16 @@ ClickHell requires **no database, no backend server, no authentication, and zero
 
 ---
 
+## 🧭 Neural Matrix Memory Maze (`/maze`)
+
+A high-stakes procedural grid dungeon:
+- **Dissolving Floor Tiles (8x8 Grid)**: Tiles crumble into a bottomless cyber void 0.8 seconds after being stepped on (no backtracking).
+- **Moving Firewall Laser Sentinels**: Sweeping lethal laser barriers traversing grid rows and columns.
+- **Memory Cipher Gates (Floors 3-5)**: Collect colored data crystals (Red, Cyan, Green) in the exact sequence shown at floor entry to unlock the Exit Core.
+- **5 Escalating Dungeon Floors**: Ascend from crumbling walkways to chaotic multi-key firewall chambers.
+
+---
+
 ## 🌀 Quantum Time Loop Paradox (`/timeloop`)
 
 A mind-bending temporal survival mode:
