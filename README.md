@@ -16,6 +16,16 @@ ClickHell requires **no database, no backend server, no authentication, and zero
 
 ---
 
+## 🌀 Quantum Time Loop Paradox (`/timeloop`)
+
+A mind-bending temporal survival mode:
+- **Periodic Temporal Collapse (Every 10s)**: The room collapses into an anomaly, rewinding progress and time 4 seconds backwards with reverse warp audio.
+- **Hazardous Antimatter Echoes**: Your past cursor movements and mistake clicks remain alive as deadly glowing red **Antimatter Echo Clones**. Colliding with your past self triggers temporal damage!
+- **Phase Shift Ability (`Spacebar`)**: 3 charges per run to freeze time and paralyze paradox hazards for 2.5 seconds.
+- **5 Paradox Loops to Victory**: Complete 5 escalating loop stages to destroy the Singularity Core.
+
+---
+
 ## 📺 Retro 80s CRT Arcade Cabinet & Soundboard (`/arcade`)
 
 Step into the vintage cyber arcade:
