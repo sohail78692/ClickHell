@@ -1,0 +1,387 @@
+import { Challenge } from '@/types/game';
+
+export const BUILT_IN_CHALLENGES: Challenge[] = [
+  {
+    id: 'catch-me-if-you-can',
+    title: 'Catch Me If You Can',
+    description: 'A button with commitment issues. Click it before it dodges your cursor or tap.',
+    category: 'click',
+    difficulty: 'easy',
+    timeLimit: 45,
+    targetClicks: 5,
+    objectiveText: 'Click the escaping button 5 times.',
+    mechanics: [
+      {
+        type: 'moving-button',
+        intensity: 0.35,
+      },
+    ],
+  },
+  {
+    id: 'trust-issues',
+    title: 'Trust Issues',
+    description: 'Several buttons appear. Only one is genuine. The rest are traps designed to ruin your score.',
+    category: 'click',
+    difficulty: 'easy',
+    timeLimit: 50,
+    targetClicks: 6,
+    objectiveText: 'Find and click the ONLY valid button 6 times.',
+    mechanics: [
+      {
+        type: 'fake-button',
+        intensity: 0.5,
+      },
+      {
+        type: 'instruction-change',
+        intensity: 0.3,
+      },
+    ],
+  },
+  {
+    id: 'definitely-continue',
+    title: 'Definitely Continue',
+    description: 'Complete a multi-phase confirmation sequence while buttons swap positions at the worst possible moments.',
+    category: 'logic',
+    difficulty: 'normal',
+    timeLimit: 60,
+    targetClicks: 7,
+    objectiveText: 'Follow the 7-step confirmation sequence without falling for swaps.',
+    mechanics: [
+      {
+        type: 'button-swap',
+        intensity: 0.6,
+      },
+      {
+        type: 'fake-popup',
+        intensity: 0.4,
+      },
+    ],
+  },
+  {
+    id: 'the-form-from-hell',
+    title: 'The Form From Hell',
+    description: 'Fill out a simple 4-field sign-up form. But the interface will randomly wipe inputs, reverse typing, and shuffle labels.',
+    category: 'form',
+    difficulty: 'normal',
+    timeLimit: 90,
+    objectiveText: 'Successfully submit the registration form with valid data.',
+    mechanics: [
+      {
+        type: 'field-reset',
+        intensity: 0.6,
+      },
+      {
+        type: 'fake-error',
+        intensity: 0.4,
+      },
+    ],
+  },
+  {
+    id: 'dont-blink',
+    title: "Don't Blink",
+    description: 'The target phases into existence and vanishes rapidly. Blink and your combo is gone.',
+    category: 'reaction',
+    difficulty: 'normal',
+    timeLimit: 45,
+    targetClicks: 8,
+    objectiveText: 'Strike the phasing element 8 times before it disappears.',
+    mechanics: [
+      {
+        type: 'disappearing-element',
+        intensity: 0.7,
+      },
+      {
+        type: 'timer-attack',
+        intensity: 0.4,
+      },
+    ],
+  },
+  {
+    id: 'follow-instructions',
+    title: 'Follow Instructions',
+    description: 'The website commands you to click colors and numbers, then immediately changes its mind. Pay close attention to what it REALLY says.',
+    category: 'logic',
+    difficulty: 'hard',
+    timeLimit: 60,
+    targetClicks: 10,
+    objectiveText: 'Follow 10 changing instructions without clicking forbidden triggers.',
+    mechanics: [
+      {
+        type: 'instruction-change',
+        intensity: 0.8,
+      },
+      {
+        type: 'fake-button',
+        intensity: 0.6,
+      },
+      {
+        type: 'fake-popup',
+        intensity: 0.5,
+      },
+    ],
+  },
+  {
+    id: 'button-betrayal',
+    title: 'Button Betrayal',
+    description: 'Buttons that move, swap coordinates upon hover, and trigger popups masquerading as system warnings.',
+    category: 'click',
+    difficulty: 'hard',
+    timeLimit: 60,
+    targetClicks: 8,
+    objectiveText: 'Navigate the deceptive arena and score 8 genuine clicks.',
+    mechanics: [
+      {
+        type: 'moving-button',
+        intensity: 0.7,
+      },
+      {
+        type: 'button-swap',
+        intensity: 0.7,
+      },
+      {
+        type: 'fake-popup',
+        intensity: 0.6,
+      },
+    ],
+  },
+  {
+    id: 'magnetic-repulsion',
+    title: 'Magnetic Repulsion',
+    description: 'A button equipped with a high-velocity magnetic repeller. As your cursor approaches, it launches across the arena.',
+    category: 'click',
+    difficulty: 'hard',
+    timeLimit: 45,
+    targetClicks: 6,
+    objectiveText: 'Corner and strike the repelling magnetic button 6 times.',
+    mechanics: [
+      {
+        type: 'magnetic-evasion',
+        intensity: 0.8,
+      },
+      {
+        type: 'fake-popup',
+        intensity: 0.4,
+      },
+    ],
+  },
+  {
+    id: 'the-shell-game',
+    title: 'The Shell Game Swarm',
+    description: '9 identical nodes appear. One is illuminated for a split second before a high-speed matrix shuffle. Keep your eye on the true node.',
+    category: 'memory',
+    difficulty: 'hard',
+    timeLimit: 50,
+    targetClicks: 5,
+    objectiveText: 'Correctly identify the authentic shell across 5 shuffle rounds.',
+    mechanics: [
+      {
+        type: 'shell-game',
+        intensity: 0.75,
+      },
+      {
+        type: 'timer-attack',
+        intensity: 0.4,
+      },
+    ],
+  },
+  {
+    id: 'captcha-nightmare',
+    title: 'Captcha Nightmare',
+    description: 'Verify you are not defeated by solving paradoxical Captchas where checkboxes uncheck themselves and rules reverse mid-puzzle.',
+    category: 'logic',
+    difficulty: 'hard',
+    timeLimit: 60,
+    targetClicks: 4,
+    objectiveText: 'Solve 4 adversarial verification puzzles without error.',
+    mechanics: [
+      {
+        type: 'hell-captcha',
+        intensity: 0.8,
+      },
+      {
+        type: 'fake-error',
+        intensity: 0.5,
+      },
+    ],
+  },
+  {
+    id: 'time-is-fake',
+    title: 'Time Is Fake',
+    description: 'Survive the countdown while the clock randomly speeds up, spawns deceptive decoy timers, and cuts your seconds in half.',
+    category: 'survival',
+    difficulty: 'hard',
+    timeLimit: 40,
+    targetClicks: 6,
+    objectiveText: 'Survive and disarm 6 temporal anchors before time hits 0.',
+    mechanics: [
+      {
+        type: 'timer-attack',
+        intensity: 0.85,
+      },
+      {
+        type: 'fake-error',
+        intensity: 0.6,
+      },
+      {
+        type: 'disappearing-element',
+        intensity: 0.5,
+      },
+    ],
+  },
+  {
+    id: 'thirty-seconds-of-suffering',
+    title: '30 Seconds of Pure Suffering',
+    description: 'A relentless speedrun gauntlet. Relentless popups, magnetic jumps, and swaps every 2 seconds.',
+    category: 'survival',
+    difficulty: 'hell',
+    timeLimit: 30,
+    targetClicks: 10,
+    objectiveText: 'Score 10 actions in 30 seconds while enduring total interface sabotage.',
+    mechanics: [
+      { type: 'magnetic-evasion', intensity: 0.85 },
+      { type: 'fake-popup', intensity: 0.8 },
+      { type: 'button-swap', intensity: 0.8 },
+      { type: 'timer-attack', intensity: 0.9 },
+    ],
+  },
+  {
+    id: 'the-website-learned',
+    title: 'The Website Learned',
+    description: 'The interface actively analyzes your mouse trajectories, camping corners, and rhythm to predict and counter your next move.',
+    category: 'reaction',
+    difficulty: 'hell',
+    timeLimit: 50,
+    targetClicks: 10,
+    objectiveText: 'Outsmart the adaptive interface across 10 rounds.',
+    mechanics: [
+      {
+        type: 'behavior-adaptation',
+        intensity: 0.95,
+      },
+      {
+        type: 'moving-button',
+        intensity: 0.8,
+      },
+      {
+        type: 'button-swap',
+        intensity: 0.8,
+      },
+      {
+        type: 'fake-button',
+        intensity: 0.8,
+      },
+    ],
+  },
+  {
+    id: 'welcome-to-hell',
+    title: 'Welcome to Hell',
+    description: 'The ultimate gauntlet. All core mechanics unleashed simultaneously in a symphony of frustration. Good luck.',
+    category: 'survival',
+    difficulty: 'hell',
+    timeLimit: 75,
+    targetClicks: 12,
+    objectiveText: 'Survive the ultimate interface assault and complete 12 objectives.',
+    mechanics: [
+      { type: 'moving-button', intensity: 0.8 },
+      { type: 'fake-button', intensity: 0.8 },
+      { type: 'fake-popup', intensity: 0.7 },
+      { type: 'instruction-change', intensity: 0.8 },
+      { type: 'field-reset', intensity: 0.6 },
+      { type: 'button-swap', intensity: 0.8 },
+      { type: 'timer-attack', intensity: 0.8 },
+      { type: 'disappearing-element', intensity: 0.7 },
+      { type: 'fake-error', intensity: 0.7 },
+      { type: 'behavior-adaptation', intensity: 0.9 },
+    ],
+  },
+  {
+    id: 'interface-singularity-boss',
+    title: 'Final Boss: Interface Singularity',
+    description: 'Face the sentient rogue core of ClickHell in a 3-phase boss battle with shields, laser sweeps, and system corruption!',
+    category: 'boss',
+    difficulty: 'hell',
+    timeLimit: 70,
+    objectiveText: 'Overheat and destroy the 100 HP Interface Singularity core.',
+    isBoss: true,
+    mechanics: [
+      { type: 'boss-battle', intensity: 1.0 },
+      { type: 'timer-attack', intensity: 0.7 },
+    ],
+  },
+  {
+    id: 'blackout-protocol',
+    title: 'Blackout Protocol',
+    description: 'Total blackout! The arena is shrouded in pitch darkness. Use your narrow flashlight beam to track down and click the hidden button.',
+    category: 'reaction',
+    difficulty: 'hell',
+    timeLimit: 40,
+    targetClicks: 6,
+    objectiveText: 'Hunt down and click the target 6 times in the pitch dark.',
+    mechanics: [
+      { type: 'blackout-protocol', intensity: 0.9 },
+      { type: 'timer-attack', intensity: 0.5 },
+    ],
+  },
+  {
+    id: 'reverse-simon',
+    title: 'Reverse Simon',
+    description: 'Memorize the fast matrix sequence, but execute it in EXACT REVERSE ORDER under severe psychological time pressure.',
+    category: 'memory',
+    difficulty: 'hell',
+    timeLimit: 50,
+    targetClicks: 4,
+    objectiveText: 'Complete 4 inverted Simon sequences without a single wrong note.',
+    mechanics: [
+      { type: 'reverse-simon', intensity: 0.85 },
+      { type: 'timer-attack', intensity: 0.4 },
+    ],
+  },
+  {
+    id: 'wire-defusal',
+    title: 'Wire Defusal Under Pressure',
+    description: 'Defuse 4 deceptive bombs with changing colored wires and logic paradoxes before the timer detonates.',
+    category: 'logic',
+    difficulty: 'hell',
+    timeLimit: 45,
+    targetClicks: 4,
+    objectiveText: 'Defuse 4 active bombs by cutting the correct wire according to the rule.',
+    mechanics: [
+      { type: 'wire-defusal', intensity: 0.9 },
+      { type: 'fake-error', intensity: 0.5 },
+    ],
+  },
+  {
+    id: 'gravity-vortex-chaos',
+    title: 'Gravity Well Chaos',
+    description: 'Target buttons orbit violently in a swirling gravitational vortex alongside decoy asteroids. Time your clicks with surgical precision.',
+    category: 'click',
+    difficulty: 'hell',
+    timeLimit: 45,
+    targetClicks: 7,
+    objectiveText: 'Extract 7 true cores from the gravitational singularity.',
+    mechanics: [
+      { type: 'gravity-vortex', intensity: 0.95 },
+      { type: 'timer-attack', intensity: 0.6 },
+    ],
+  },
+  {
+    id: 'ultimate-singularity-devil',
+    title: 'The True Devil: Ultimate Singularity',
+    description: 'The supreme nightmare. Face the singularity with Blackout Protocol, Gravitational Vortex, and full adaptive countermeasures.',
+    category: 'boss',
+    difficulty: 'hell',
+    timeLimit: 80,
+    objectiveText: 'Survive the 4-phase supreme boss trial with all systems corrupted.',
+    isBoss: true,
+    mechanics: [
+      { type: 'boss-battle', intensity: 1.0 },
+      { type: 'gravity-vortex', intensity: 0.8 },
+      { type: 'timer-attack', intensity: 0.8 },
+      { type: 'fake-error', intensity: 0.6 },
+    ],
+  },
+];
+
+export function getChallengeById(id: string): Challenge | undefined {
+  return BUILT_IN_CHALLENGES.find((c) => c.id === id);
+}
